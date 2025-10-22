@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+    <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input, button { width: 100%; margin: 10px 0; padding: 10px; font-size: 16px; }
+        #result { margin-top: 20px; font-size: 18px; font-weight: bold; }
+        .premium-btn { background-color: #4caf50; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Калькулятор себестоимости</h1>
+    <input type="number" id="weight" placeholder="Вес детали (г)">
+    <input type="number" id="price" placeholder="Цена материала (руб/кг)">
+    <input type="number" id="qty" placeholder="Количество">
+    <input type="number" id="depreciation" placeholder="Амортизация формы (руб)">
+    <input type="number" id="cycle" placeholder="Время цикла (сек)">
+    <input type="number" id="energy" placeholder="Стоимость энергии (руб/кВт·ч)">
+    <input type="number" id="salary" placeholder="Зарплата (руб/час)">
+    <button onclick="calculate()">Рассчитать</button>
+    <div id="result"></div>
+
+    <button class="premium-btn" onclick="buyPremium()">Купить подписку (99 ₽)</button>
+
+    <script>
+        function calculate() {
+            const weight = parseFloat(document.getElementById('weight').value) || 0;
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const qty = parseFloat(document.getElementById('qty').value) || 1;
+            const dep = parseFloat(document.getElementById('depreciation').value) || 0;
+            const cycle = parseFloat(document.getElementById('cycle').value) || 0;
+            const energy = parseFloat(document.getElementById('energy').value) || 0;
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+
+            const materialCost = (weight * price) / 1000;
+            const depreciationCost = dep / qty;
+            const energyCost = (cycle * energy * 50) / 3600; // 50 кВт
+            const operatorCost = (cycle / 3600) * salary;
+            const total = materialCost + depreciationCost + energyCost + operatorCost;
+
+            const result = `Себестоимость: ${total.toFixed(2)} руб.`;
+            document.getElementById('result').innerHTML = `<b>${result}</b>`;
+        }
+
+        function buyPremium() {
+            // Отправляем команду в бота
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.sendData('buy_premium');
+            }
+        }
+    </script>
+</body>
+</html>
